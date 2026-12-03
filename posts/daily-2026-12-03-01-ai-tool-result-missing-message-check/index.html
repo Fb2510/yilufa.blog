@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="ink">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 工具调用提示缺少结果，换节点能解决吗？ · 一路發机场测评</title>
+<meta name="description" content="AI 工具调用后提示缺少结果怎么办？核对 Claude Messages API 的 tool_use 与 tool_result 编号、数量和消息位置，正确回传失败结果，再验证翻墙网络稳定性与实际使用成本。">
+<meta name="keywords" content="翻墙网络,AI工具调用缺少结果,Claude tool_result,工具调用编号,便宜机场套餐成本">
+<meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.yilufa.blog/posts/daily-2026-12-03-01-ai-tool-result-missing-message-check/">
+<meta property="og:title" content="AI 工具调用提示缺少结果，换节点能解决吗？">
+<meta property="og:description" content="AI 工具调用后提示缺少结果怎么办？核对 Claude Messages API 的 tool_use 与 tool_result 编号、数量和消息位置，正确回传失败结果，再验证翻墙网络稳定性与实际使用成本。">
+<meta property="og:url" content="https://www.yilufa.blog/posts/daily-2026-12-03-01-ai-tool-result-missing-message-check/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="一路發机场测评">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.yilufa.blog/assets/media/eda4c637-9063-4791-b2b0-e4c66190c694.jpg"><meta property="og:image:alt" content="一路發机场测评">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI 工具调用提示缺少结果，换节点能解决吗？">
+<meta name="twitter:description" content="AI 工具调用后提示缺少结果怎么办？核对 Claude Messages API 的 tool_use 与 tool_result 编号、数量和消息位置，正确回传失败结果，再验证翻墙网络稳定性与实际使用成本。">
+<meta name="twitter:image" content="https://www.yilufa.blog/assets/media/eda4c637-9063-4791-b2b0-e4c66190c694.jpg">
+<meta name="author" content="一路發"><meta property="article:published_time" content="2026-12-03T10:03:34&#43;08:00"><meta property="article:modified_time" content="2026-12-03T10:03:37&#43;08:00"><meta property="article:tag" content="线路稳定性"><meta property="article:tag" content="丢包表现"><meta property="article:tag" content="AI 服务可用性"><meta property="article:tag" content="套餐价格"><meta property="article:tag" content="翻墙网络">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.yilufa.blog/posts/daily-2026-12-03-01-ai-tool-result-missing-message-check/#article","@type":"BlogPosting","author":{"@type":"Person","name":"一路發"},"dateModified":"2026-12-03T10:03:37+08:00","datePublished":"2026-12-03T10:03:34+08:00","description":"AI 工具调用后提示缺少结果怎么办？核对 Claude Messages API 的 tool_use 与 tool_result 编号、数量和消息位置，正确回传失败结果，再验证翻墙网络稳定性与实际使用成本。","headline":"AI 工具调用提示缺少结果，换节点能解决吗？","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://www.yilufa.blog/posts/daily-2026-12-03-01-ai-tool-result-missing-message-check/","@type":"WebPage"},"url":"https://www.yilufa.blog/posts/daily-2026-12-03-01-ai-tool-result-missing-message-check/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.yilufa.blog/","name":"一路發机场测评","position":1},{"@type":"ListItem","item":"https://www.yilufa.blog/posts/daily-2026-12-03-01-ai-tool-result-missing-message-check/","name":"AI 工具调用提示缺少结果，换节点能解决吗？","position":2}]}]}</script>
+
+<script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
+<link rel="stylesheet" href="https://www.yilufa.blog/assets/theme/style.css">
+<link rel="stylesheet" href="https://www.yilufa.blog/assets/theme/advertisements.css">
+<link rel="stylesheet" href="https://www.yilufa.blog/assets/theme/search.css"><script defer src="https://www.yilufa.blog/assets/theme/search.js"></script>
+<link rel="stylesheet" href="https://www.yilufa.blog/assets/theme/layouts.css"><link rel="stylesheet" href="https://www.yilufa.blog/assets/theme/effects.css"><link rel="stylesheet" href="https://www.yilufa.blog/assets/theme/skin.css">
+<link rel="stylesheet" href="https://www.yilufa.blog/assets/theme/viewer.css">
+<link rel="stylesheet" href="https://www.yilufa.blog/assets/theme/reader.css">
+<link rel="icon" href="https://www.yilufa.blog/assets/media/eda4c637-9063-4791-b2b0-e4c66190c694.jpg">
+<link rel="stylesheet" href="https://www.yilufa.blog/assets/theme/artalk.css"><script defer src="https://www.yilufa.blog/assets/theme/artalk.js"></script>
+<script defer src="https://www.yilufa.blog/assets/theme/theme.js"></script>
+<script defer src="https://www.yilufa.blog/assets/theme/reader.js"></script>
+<script defer src="https://www.yilufa.blog/assets/theme/viewer.js"></script>
+<script defer src="https://www.yilufa.blog/assets/theme/image-viewer.js"></script>
+
+<script defer src="https://www.yilufa.blog/assets/theme/interactions.js"></script>
+
+<meta name="msvalidate.01" content="3D562902FFD6655EA5B649095B7D8365" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W266BLZXHV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W266BLZXHV');
+</script>
+
+<script defer src="https://www.yilufa.blog/assets/xblog/google-analytics.js" data-xblog-google-analytics="G-W266BLZXHV" data-site-hosts="www.yilufa.blog"></script></head>
+
+<body class="reader-page theme-ink article-page">
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="https://www.yilufa.blog/"><img src="https://www.yilufa.blog/assets/media/eda4c637-9063-4791-b2b0-e4c66190c694.jpg" alt="" width="38" height="38"><span>一路發机场测评</span></a>
+<nav id="site-navigation" aria-label="站点导航"><a href="https://www.yilufa.blog/">首页</a><a href="https://www.yilufa.blog/categories/airport-selection/">机场选购</a><a href="https://www.yilufa.blog/categories/network-testing/">测速与排障</a><a href="https://www.yilufa.blog/categories/network-tutorials/">网络教程</a><a href="https://www.yilufa.blog/categories/ai-service-guides/">AI 服务指南</a></nav>
+<a class="search-toggle" href="https://www.yilufa.blog/search/" data-open-dialog="search-dialog" aria-haspopup="dialog" aria-controls="search-dialog" aria-label="搜索" title="搜索"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></a>
+<button id="theme-mode" class="theme-toggle theme-cycle" type="button" aria-label="明暗模式：跟随系统，点击切换为明亮" title="跟随系统 · 点击切换为明亮">
+<svg class="theme-icon-system" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+<svg class="theme-icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.5A8.5 8.5 0 0 1 8.5 3.8 8.5 8.5 0 1 0 20.2 15.5Z"/></svg>
+<svg class="theme-icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+</button>
+<span id="theme-mode-status" class="visually-hidden" role="status" aria-live="polite"></span>
+<button id="menu-toggle" class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="打开菜单" title="打开菜单">
+<svg class="menu-icon-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+<svg class="menu-icon-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+</button>
+</div>
+</header>
+
+<div class="page-viewport article-viewport"><div class="page-scroll article-scroll">
+<main id="main" tabindex="-1" class="ink-workspace theme-workspace theme-article">
+
+<nav class="breadcrumbs" aria-label="面包屑导航"><ol><li><a href="https://www.yilufa.blog/">一路發机场测评</a></li><li><span aria-current="page">AI 工具调用提示缺少结果，换节点能解决吗？</span></li></ol></nav>
+
+
+<div class="ink-reading"><div class="ink-manuscript">
+<article data-pagefind-body>
+<header class="article-header">
+<div class="eyebrow" data-pagefind-ignore>
+笔下随记</div>
+<h1 data-pagefind-meta="title">AI 工具调用提示缺少结果，换节点能解决吗？</h1>
+<div class="metadata" data-pagefind-ignore><span>一路發</span><time datetime="2026-12-03T10:03:34&#43;08:00">2026-12-03</time><span><span id="page-views">—</span> 次阅读</span></div>
+<div class="chips" data-pagefind-ignore><a href="https://www.yilufa.blog/categories/ai-service-guides/">AI 服务指南</a></div>
+</header>
+<div class="prose"><p>AI 已经调用工具，下一步却提示缺少结果，先检查应用有没有把结果正确送回。API 是程序调用服务的接口；工具调用是模型提出结构化操作，由应用执行后回传结果。本文针对 Claude Messages API 的普通自定义工具，聊天网页及平台代执行的工具需另查说明。</p>
+<h2 id="heading">先看完整错误</h2>
+<p>如果错误明确指出工具调用后没有对应结果，按<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/troubleshooting-tool-use#errors-at-request-time">官方排障说明</a>检查消息结构。不要只看到“缺失”就判定翻墙网络丢包，也不要把所有 400 错误归为同一个原因。</p>
+<p>保留时间、错误原文和<a href="https://platform.claude.com/docs/en/api/errors#request-id">请求编号</a>，后者供服务方追查本次请求。它不是工具调用编号，不能填进工具结果的对应字段。普通用户若看不到这些记录，把复现步骤交给应用维护者即可。</p>
+<h2 id="heading-1">编号、数量与位置都要对上</h2>
+<p>按<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls">结果处理文档</a>，模型返回的 <code>tool_use</code> 表示工具调用，其中 <code>id</code> 标识这一次调用。应用回传的 <code>tool_result</code> 表示工具结果，其 <code>tool_use_id</code> 必须对应原调用的编号，不能拿工具名称代替。</p>
+<p>保留先前消息，把模型返回的完整内容原样作为助手消息加入历史，再紧接一条包含工具结果的用户消息。这里“用户消息”是接口的角色名称，不是让真人重新输入；结果块应放在这条消息的普通文字之前，中间不要插入其他消息。</p>
+<p>假设模型同时发出甲、乙两个查询，只回传甲，即使甲成功也没有完成这一轮。<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use">并行调用说明</a>要求每个调用都有结果，并合在下一条用户消息中。先逐一核对编号，再查缺项，不能只数返回了几段文字。</p>
+<h2 id="heading-2">工具失败也要交回结果</h2>
+<p>工具访问外部网站超时，并不意味着可以省略结果块。按<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls#handling-errors-with-is_error">官方错误处理</a>，可用 <code>is_error: true</code> 标记失败，并写清原因，仍与原调用编号对应。不要编造成功内容；任务是否完成还要看后续回复和实际执行记录。</p>
+<p>先用只查询、不写入的简单工具复现，固定模型和应用版本，修正结构后再测。若涉及已经执行的写入，先查结果再补发，避免为了修复消息格式重复操作。</p>
+<h2 id="heading-3">修复后再比较线路与成本</h2>
+<p>海外 AI 服务可用性应走完调用、执行、回传及回答整条流程。节点速度另看固定传输任务，网络延迟另测通信等待；工具执行和模型处理耗时不能全算作线路等待。</p>
+<p>线路稳定性看多次完整流程，丢包表现需要路径明确的探测，缺少结果块不是丢包率。仅在结构正确后固定任务换节点对照，并核对节点地区与服务、账户条件。流媒体解锁另测指定影片，不能代替工具流程验收。</p>
+<p>比较便宜机场的套餐价格时，分别记录额度、倍率与传输消耗，模型和工具费用另查实际账单。加流量不会补齐缺失的消息；分享诊断记录时去掉密钥、私人输入和工具返回的敏感内容。</p>
+<p>资料核对日期为 2026 年 12 月 3 日。</p>
+</div>
+<div class="article-likes" data-pagefind-ignore>
+<button id="page-like" class="like-button" type="button" aria-pressed="false" aria-describedby="page-like-message" disabled>
+<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+<span id="page-like-label">点赞</span><span id="page-like-count">—</span>
+</button><p id="page-like-message" role="status"></p>
+</div>
+<div class="article-tags" data-pagefind-ignore><a href="https://www.yilufa.blog/tags/line-stability/"># 线路稳定性</a><a href="https://www.yilufa.blog/tags/packet-loss/"># 丢包表现</a><a href="https://www.yilufa.blog/tags/ai-availability/"># AI 服务可用性</a><a href="https://www.yilufa.blog/tags/plan-pricing/"># 套餐价格</a><a href="https://www.yilufa.blog/tags/proxy-network/"># 翻墙网络</a></div>
+<nav class="pagination" aria-label="相邻文章" data-pagefind-ignore><a href="https://www.yilufa.blog/posts/%E6%9C%BA%E5%9C%BA%E8%AF%84%E6%B5%8B%E4%B8%8E%E6%8E%A8%E8%8D%90/">← 上一篇</a><a href="https://www.yilufa.blog/posts/daily-2026-12-01-01-websocket-messages-disconnect-check/">下一篇 →</a></nav>
+<section class="comments-section" data-pagefind-ignore><h2>评论</h2><div id="comments"></div></section>
+</article>
+</div><div class="article-rail">
+<aside class="toc"><div>本篇目录</div><nav aria-label="文章目录"><a class="level-2" href="#heading">先看完整错误</a><a class="level-2" href="#heading-1">编号、数量与位置都要对上</a><a class="level-2" href="#heading-2">工具失败也要交回结果</a><a class="level-2" href="#heading-3">修复后再比较线路与成本</a></nav></aside>
+</div></div>
+
+</main>
+</div>
+<button id="back-to-top" class="back-to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden>
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M12 20V8m-5 5 5-5 5 5"/></svg>
+</button>
+</div>
+
+<footer class="site-footer">
+<nav class="friend-links" aria-label="友情链接"><span class="friend-links-label">友情链接</span><a href="https://goflybit.com/#/register?code=VDhOlcf4" target="_blank" rel="noopener noreferrer">FlyBit机场</a><a href="https://home.99ba2026.best/#/register?code=lsE7jbti" target="_blank" rel="noopener noreferrer">99吧</a><a href="https://t.me/oldsix985" target="_blank" rel="noopener noreferrer">Telegram联系我</a></nav>
+<span>© 2026 一路發</span>
+</footer>
+
+
+
+<dialog id="search-dialog" class="reader-dialog site-search" aria-labelledby="search-title" data-reader-dialog data-pagefind-ignore>
+<header class="reader-dialog-header"><h2 id="search-title">搜索文章</h2><button class="dialog-close" type="button" data-close-dialog aria-label="关闭搜索" title="关闭搜索">×</button></header>
+<div class="reader-dialog-body">
+
+<div id="site-search-ui" data-module="https://www.yilufa.blog/pagefind/pagefind-component-ui.js" data-stylesheet="https://www.yilufa.blog/pagefind/pagefind-component-ui.css" hidden>
+
+<pagefind-config bundle-path="https://www.yilufa.blog/pagefind/" base-url="https://www.yilufa.blog/" lang="zh-cn" no-worker></pagefind-config>
+<pagefind-input placeholder="搜索文章标题或正文"></pagefind-input>
+<pagefind-summary></pagefind-summary>
+<pagefind-results></pagefind-results>
+</div>
+<p id="search-status" class="search-status" role="status">正在加载搜索…</p>
+<button id="search-retry" class="button" type="button" hidden>重新加载</button>
+
+</div>
+</dialog>
+
+<script id="blog-comments-config" type="application/json">{"comments":true,"likes":true,"locale":"zh-CN","pageKey":"/p/17078490-eacf-4e8b-942f-345381294533/","pageTitle":"AI 工具调用提示缺少结果，换节点能解决吗？","server":"https://upfqpobmiewm.sealosgzg.site","site":"xblog-d00e9689-b51b-486e-930d-7b10043e172c","views":true,"viewsBase":0}</script>
+
+</body>
+</html>
