@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="ink">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac 测试网络设置前，怎样保留可恢复的原配置？ · 一路發机场测评</title>
+<meta name="description" content="Mac 排查翻墙网络前如何保留原配置？用系统网络位置创建、复制和切换不同设置，按同一任务验证恢复后的速度、稳定性及服务可用性，避免重复排查和无效套餐升级。">
+<meta name="keywords" content="翻墙网络,Mac网络位置,macOS网络设置恢复,代理配置对照,便宜机场套餐成本">
+<meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.yilufa.blog/posts/daily-2026-12-04-01-macos-network-locations-test-restore/">
+<meta property="og:title" content="Mac 测试网络设置前，怎样保留可恢复的原配置？">
+<meta property="og:description" content="Mac 排查翻墙网络前如何保留原配置？用系统网络位置创建、复制和切换不同设置，按同一任务验证恢复后的速度、稳定性及服务可用性，避免重复排查和无效套餐升级。">
+<meta property="og:url" content="https://www.yilufa.blog/posts/daily-2026-12-04-01-macos-network-locations-test-restore/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="一路發机场测评">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.yilufa.blog/assets/media/eda4c637-9063-4791-b2b0-e4c66190c694.jpg"><meta property="og:image:alt" content="一路發机场测评">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Mac 测试网络设置前，怎样保留可恢复的原配置？">
+<meta name="twitter:description" content="Mac 排查翻墙网络前如何保留原配置？用系统网络位置创建、复制和切换不同设置，按同一任务验证恢复后的速度、稳定性及服务可用性，避免重复排查和无效套餐升级。">
+<meta name="twitter:image" content="https://www.yilufa.blog/assets/media/eda4c637-9063-4791-b2b0-e4c66190c694.jpg">
+<meta name="author" content="一路發"><meta property="article:published_time" content="2026-12-04T09:02:27&#43;08:00"><meta property="article:modified_time" content="2026-12-04T09:02:29&#43;08:00"><meta property="article:tag" content="线路稳定性"><meta property="article:tag" content="节点地区"><meta property="article:tag" content="AI 服务可用性"><meta property="article:tag" content="套餐价格"><meta property="article:tag" content="翻墙网络">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.yilufa.blog/posts/daily-2026-12-04-01-macos-network-locations-test-restore/#article","@type":"BlogPosting","author":{"@type":"Person","name":"一路發"},"dateModified":"2026-12-04T09:02:29+08:00","datePublished":"2026-12-04T09:02:27+08:00","description":"Mac 排查翻墙网络前如何保留原配置？用系统网络位置创建、复制和切换不同设置，按同一任务验证恢复后的速度、稳定性及服务可用性，避免重复排查和无效套餐升级。","headline":"Mac 测试网络设置前，怎样保留可恢复的原配置？","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://www.yilufa.blog/posts/daily-2026-12-04-01-macos-network-locations-test-restore/","@type":"WebPage"},"url":"https://www.yilufa.blog/posts/daily-2026-12-04-01-macos-network-locations-test-restore/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.yilufa.blog/","name":"一路發机场测评","position":1},{"@type":"ListItem","item":"https://www.yilufa.blog/posts/daily-2026-12-04-01-macos-network-locations-test-restore/","name":"Mac 测试网络设置前，怎样保留可恢复的原配置？","position":2}]}]}</script>
+
+<script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
+<link rel="stylesheet" href="https://www.yilufa.blog/assets/theme/style.css">
+<link rel="stylesheet" href="https://www.yilufa.blog/assets/theme/advertisements.css">
+<link rel="stylesheet" href="https://www.yilufa.blog/assets/theme/search.css"><script defer src="https://www.yilufa.blog/assets/theme/search.js"></script>
+<link rel="stylesheet" href="https://www.yilufa.blog/assets/theme/layouts.css"><link rel="stylesheet" href="https://www.yilufa.blog/assets/theme/effects.css"><link rel="stylesheet" href="https://www.yilufa.blog/assets/theme/skin.css">
+<link rel="stylesheet" href="https://www.yilufa.blog/assets/theme/viewer.css">
+<link rel="stylesheet" href="https://www.yilufa.blog/assets/theme/reader.css">
+<link rel="icon" href="https://www.yilufa.blog/assets/media/eda4c637-9063-4791-b2b0-e4c66190c694.jpg">
+<link rel="stylesheet" href="https://www.yilufa.blog/assets/theme/artalk.css"><script defer src="https://www.yilufa.blog/assets/theme/artalk.js"></script>
+<script defer src="https://www.yilufa.blog/assets/theme/theme.js"></script>
+<script defer src="https://www.yilufa.blog/assets/theme/reader.js"></script>
+<script defer src="https://www.yilufa.blog/assets/theme/viewer.js"></script>
+<script defer src="https://www.yilufa.blog/assets/theme/image-viewer.js"></script>
+
+<script defer src="https://www.yilufa.blog/assets/theme/interactions.js"></script>
+
+<meta name="msvalidate.01" content="3D562902FFD6655EA5B649095B7D8365" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W266BLZXHV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W266BLZXHV');
+</script>
+
+<script defer src="https://www.yilufa.blog/assets/xblog/google-analytics.js" data-xblog-google-analytics="G-W266BLZXHV" data-site-hosts="www.yilufa.blog"></script></head>
+
+<body class="reader-page theme-ink article-page">
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="https://www.yilufa.blog/"><img src="https://www.yilufa.blog/assets/media/eda4c637-9063-4791-b2b0-e4c66190c694.jpg" alt="" width="38" height="38"><span>一路發机场测评</span></a>
+<nav id="site-navigation" aria-label="站点导航"><a href="https://www.yilufa.blog/">首页</a><a href="https://www.yilufa.blog/categories/airport-selection/">机场选购</a><a href="https://www.yilufa.blog/categories/network-testing/">测速与排障</a><a href="https://www.yilufa.blog/categories/network-tutorials/">网络教程</a><a href="https://www.yilufa.blog/categories/ai-service-guides/">AI 服务指南</a></nav>
+<a class="search-toggle" href="https://www.yilufa.blog/search/" data-open-dialog="search-dialog" aria-haspopup="dialog" aria-controls="search-dialog" aria-label="搜索" title="搜索"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></a>
+<button id="theme-mode" class="theme-toggle theme-cycle" type="button" aria-label="明暗模式：跟随系统，点击切换为明亮" title="跟随系统 · 点击切换为明亮">
+<svg class="theme-icon-system" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+<svg class="theme-icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.5A8.5 8.5 0 0 1 8.5 3.8 8.5 8.5 0 1 0 20.2 15.5Z"/></svg>
+<svg class="theme-icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+</button>
+<span id="theme-mode-status" class="visually-hidden" role="status" aria-live="polite"></span>
+<button id="menu-toggle" class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="打开菜单" title="打开菜单">
+<svg class="menu-icon-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+<svg class="menu-icon-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+</button>
+</div>
+</header>
+
+<div class="page-viewport article-viewport"><div class="page-scroll article-scroll">
+<main id="main" tabindex="-1" class="ink-workspace theme-workspace theme-article">
+
+<nav class="breadcrumbs" aria-label="面包屑导航"><ol><li><a href="https://www.yilufa.blog/">一路發机场测评</a></li><li><span aria-current="page">Mac 测试网络设置前，怎样保留可恢复的原配置？</span></li></ol></nav>
+
+
+<div class="ink-reading"><div class="ink-manuscript">
+<article data-pagefind-body>
+<header class="article-header">
+<div class="eyebrow" data-pagefind-ignore>
+笔下随记</div>
+<h1 data-pagefind-meta="title">Mac 测试网络设置前，怎样保留可恢复的原配置？</h1>
+<div class="metadata" data-pagefind-ignore><span>一路發</span><time datetime="2026-12-04T09:02:27&#43;08:00">2026-12-04</time><span><span id="page-views">—</span> 次阅读</span></div>
+<div class="chips" data-pagefind-ignore><a href="https://www.yilufa.blog/categories/network-tutorials/">网络教程</a></div>
+</header>
+<div class="prose"><p>排查 Mac 的翻墙网络时，直接改掉原设置，容易忘记怎样恢复。网络位置是系统保存的一组网络设置，可为同一网络服务保留不同方案。它不是节点所在国家。</p>
+<h2 id="heading">先保留能正常联网的方案</h2>
+<p>本文按<a href="https://support.apple.com/en-ie/guide/mac-help/mchlp1175/27/mac/27">苹果 macOS 27 用户指南</a>介绍系统自带功能，无需另装软件。准备当前可用的网络，记下位置名称、实际使用的 Wi-Fi 或以太网服务，以及代理客户端模式。单位管理的参数需由管理员核对。</p>
+<p>同时保存待修改项目的原值。网络位置管理系统网络设置，不能当成客户端订阅、分流规则和账户资料的完整备份；相关软件的配置仍应分别保存。先确认原方案可以打开一个普通网页，再开始测试。</p>
+<h2 id="heading-1">建立有明确用途的新位置</h2>
+<p>进入苹果菜单、系统设置、网络，打开操作菜单，选择“位置”中的“编辑位置”。按<a href="https://support.apple.com/en-ca/105129">官方创建步骤</a>，点加号，输入“网络测试”等便于辨认的名称，再点“完成”。随后在新位置中设置需要使用的网络服务，原位置的配置仍然保留。</p>
+<p>若要以现有设置为起点，可在编辑位置窗口选中原位置，打开更多菜单，选择“复制位置”，命名后点“完成”。复制会继承原参数，不等于清空设置。</p>
+<p>苹果说明，完成新位置中的设置后，应离开网络设置或退出系统设置，以保存修改并完成切换。保留原位置，以便恢复。</p>
+<h2 id="heading-2">一次只改一项并验证切换</h2>
+<p>先选定要验证的一项参数。固定网页、客户端和节点，一轮只改一项，记录修改前后结果。若同时换 Wi-Fi、节点和代理模式，就无法判断改善来自哪里。</p>
+<p>切回原方案时，从苹果菜单选择“位置”，再选原位置；这个菜单项只在存在额外位置时出现，也可从网络设置切换。返回后重新发起请求，并检查客户端连接记录，不能用仍显示着的旧页面证明恢复成功。</p>
+<p>若位置切换后设置又变化，检查仍在运行的客户端是否重新写入参数。网络位置本身不会替你修复客户端规则，也不能用它保证每个应用都走同一出口。先核对实际路径，再继续比较。</p>
+<h2 id="heading-3">用同一任务验收并计算成本</h2>
+<p>节点速度用固定传输任务比较，网络延迟另测往返等待；线路稳定性看多次切换后的完整请求。丢包表现需用路径明确的探测核实，配置切换失败次数不能换算为丢包率。</p>
+<p>按实际出口核对节点地区，流媒体解锁用指定影片试播，海外 AI 服务可用性用完整任务验证，并满足账户与地区条件。每套位置分别验收，不能把一套的成功结论搬给另一套。</p>
+<p>比较便宜机场的套餐价格时，核对额度、倍率与测试前后用量，先用小任务确认配置，再做必要的测速。保留可恢复的原方案能减少重复排查，但不会增加套餐流量或改变服务权限。</p>
+<p>资料核对日期为 2026 年 12 月 4 日。</p>
+</div>
+<div class="article-likes" data-pagefind-ignore>
+<button id="page-like" class="like-button" type="button" aria-pressed="false" aria-describedby="page-like-message" disabled>
+<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+<span id="page-like-label">点赞</span><span id="page-like-count">—</span>
+</button><p id="page-like-message" role="status"></p>
+</div>
+<div class="article-tags" data-pagefind-ignore><a href="https://www.yilufa.blog/tags/line-stability/"># 线路稳定性</a><a href="https://www.yilufa.blog/tags/node-regions/"># 节点地区</a><a href="https://www.yilufa.blog/tags/ai-availability/"># AI 服务可用性</a><a href="https://www.yilufa.blog/tags/plan-pricing/"># 套餐价格</a><a href="https://www.yilufa.blog/tags/proxy-network/"># 翻墙网络</a></div>
+<nav class="pagination" aria-label="相邻文章" data-pagefind-ignore><a href="https://www.yilufa.blog/posts/%E6%9C%BA%E5%9C%BA%E8%AF%84%E6%B5%8B%E4%B8%8E%E6%8E%A8%E8%8D%90/">← 上一篇</a><a href="https://www.yilufa.blog/posts/daily-2026-12-03-01-ai-tool-result-missing-message-check/">下一篇 →</a></nav>
+<section class="comments-section" data-pagefind-ignore><h2>评论</h2><div id="comments"></div></section>
+</article>
+</div><div class="article-rail">
+<aside class="toc"><div>本篇目录</div><nav aria-label="文章目录"><a class="level-2" href="#heading">先保留能正常联网的方案</a><a class="level-2" href="#heading-1">建立有明确用途的新位置</a><a class="level-2" href="#heading-2">一次只改一项并验证切换</a><a class="level-2" href="#heading-3">用同一任务验收并计算成本</a></nav></aside>
+</div></div>
+
+</main>
+</div>
+<button id="back-to-top" class="back-to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden>
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M12 20V8m-5 5 5-5 5 5"/></svg>
+</button>
+</div>
+
+<footer class="site-footer">
+<nav class="friend-links" aria-label="友情链接"><span class="friend-links-label">友情链接</span><a href="https://goflybit.com/#/register?code=VDhOlcf4" target="_blank" rel="noopener noreferrer">FlyBit机场</a><a href="https://home.99ba2026.best/#/register?code=lsE7jbti" target="_blank" rel="noopener noreferrer">99吧</a><a href="https://t.me/oldsix985" target="_blank" rel="noopener noreferrer">Telegram联系我</a></nav>
+<span>© 2026 一路發</span>
+</footer>
+
+
+
+<dialog id="search-dialog" class="reader-dialog site-search" aria-labelledby="search-title" data-reader-dialog data-pagefind-ignore>
+<header class="reader-dialog-header"><h2 id="search-title">搜索文章</h2><button class="dialog-close" type="button" data-close-dialog aria-label="关闭搜索" title="关闭搜索">×</button></header>
+<div class="reader-dialog-body">
+
+<div id="site-search-ui" data-module="https://www.yilufa.blog/pagefind/pagefind-component-ui.js" data-stylesheet="https://www.yilufa.blog/pagefind/pagefind-component-ui.css" hidden>
+
+<pagefind-config bundle-path="https://www.yilufa.blog/pagefind/" base-url="https://www.yilufa.blog/" lang="zh-cn" no-worker></pagefind-config>
+<pagefind-input placeholder="搜索文章标题或正文"></pagefind-input>
+<pagefind-summary></pagefind-summary>
+<pagefind-results></pagefind-results>
+</div>
+<p id="search-status" class="search-status" role="status">正在加载搜索…</p>
+<button id="search-retry" class="button" type="button" hidden>重新加载</button>
+
+</div>
+</dialog>
+
+<script id="blog-comments-config" type="application/json">{"comments":true,"likes":true,"locale":"zh-CN","pageKey":"/p/cccce53b-5185-4c08-b0c1-f783f7cd60ef/","pageTitle":"Mac 测试网络设置前，怎样保留可恢复的原配置？","server":"https://upfqpobmiewm.sealosgzg.site","site":"xblog-d00e9689-b51b-486e-930d-7b10043e172c","views":true,"viewsBase":0}</script>
+
+</body>
+</html>
