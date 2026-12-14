@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.yilufa.blog/</loc>
-    <lastmod>2026-12-13T01:03:21Z</lastmod>
+    <lastmod>2026-12-14T01:03:45Z</lastmod>
   </url>
   <url>
     <loc>https://www.yilufa.blog/categories/ai-service-guides/</loc>
@@ -18,11 +18,11 @@
   </url>
   <url>
     <loc>https://www.yilufa.blog/categories/network-testing/</loc>
-    <lastmod>2026-12-13T01:03:21Z</lastmod>
+    <lastmod>2026-12-14T01:03:45Z</lastmod>
   </url>
   <url>
     <loc>https://www.yilufa.blog/categories/network-testing/page/2/</loc>
-    <lastmod>2026-12-13T01:03:21Z</lastmod>
+    <lastmod>2026-12-14T01:03:45Z</lastmod>
   </url>
   <url>
     <loc>https://www.yilufa.blog/categories/network-tutorials/</loc>
@@ -34,19 +34,19 @@
   </url>
   <url>
     <loc>https://www.yilufa.blog/page/2/</loc>
-    <lastmod>2026-12-13T01:03:21Z</lastmod>
+    <lastmod>2026-12-14T01:03:45Z</lastmod>
   </url>
   <url>
     <loc>https://www.yilufa.blog/page/3/</loc>
-    <lastmod>2026-12-13T01:03:21Z</lastmod>
+    <lastmod>2026-12-14T01:03:45Z</lastmod>
   </url>
   <url>
     <loc>https://www.yilufa.blog/page/4/</loc>
-    <lastmod>2026-12-13T01:03:21Z</lastmod>
+    <lastmod>2026-12-14T01:03:45Z</lastmod>
   </url>
   <url>
     <loc>https://www.yilufa.blog/posts/%E6%9C%BA%E5%9C%BA%E8%AF%84%E6%B5%8B%E4%B8%8E%E6%8E%A8%E8%8D%90/</loc>
-    <lastmod>2026-12-13T01:03:21Z</lastmod>
+    <lastmod>2026-12-14T01:03:45Z</lastmod>
   </url>
   <url>
     <loc>https://www.yilufa.blog/posts/ai-service-availability-test/</loc>
@@ -354,7 +354,11 @@
   </url>
   <url>
     <loc>https://www.yilufa.blog/posts/daily-2026-12-13-01-windows-desktop-app-proxy-stack/</loc>
-    <lastmod>2026-12-13T01:03:07Z</lastmod>
+    <lastmod>2026-12-14T01:03:45Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.yilufa.blog/posts/daily-2026-12-14-01-cloudflare-1020-403-proxy-check/</loc>
+    <lastmod>2026-12-14T01:03:22Z</lastmod>
   </url>
   <url>
     <loc>https://www.yilufa.blog/posts/streaming-unlock-quality-check/</loc>
@@ -366,11 +370,11 @@
   </url>
   <url>
     <loc>https://www.yilufa.blog/tags/ai-availability/</loc>
-    <lastmod>2026-12-13T01:03:21Z</lastmod>
+    <lastmod>2026-12-14T01:03:45Z</lastmod>
   </url>
   <url>
     <loc>https://www.yilufa.blog/tags/ai-availability/page/2/</loc>
-    <lastmod>2026-12-13T01:03:21Z</lastmod>
+    <lastmod>2026-12-14T01:03:45Z</lastmod>
   </url>
   <url>
     <loc>https://www.yilufa.blog/tags/budget-airports/</loc>
@@ -378,19 +382,19 @@
   </url>
   <url>
     <loc>https://www.yilufa.blog/tags/line-stability/</loc>
-    <lastmod>2026-12-13T01:03:21Z</lastmod>
+    <lastmod>2026-12-14T01:03:45Z</lastmod>
   </url>
   <url>
     <loc>https://www.yilufa.blog/tags/line-stability/page/2/</loc>
-    <lastmod>2026-12-13T01:03:21Z</lastmod>
+    <lastmod>2026-12-14T01:03:45Z</lastmod>
   </url>
   <url>
     <loc>https://www.yilufa.blog/tags/line-stability/page/3/</loc>
-    <lastmod>2026-12-13T01:03:21Z</lastmod>
+    <lastmod>2026-12-14T01:03:45Z</lastmod>
   </url>
   <url>
     <loc>https://www.yilufa.blog/tags/line-stability/page/4/</loc>
-    <lastmod>2026-12-13T01:03:21Z</lastmod>
+    <lastmod>2026-12-14T01:03:45Z</lastmod>
   </url>
   <url>
     <loc>https://www.yilufa.blog/tags/network-latency/</loc>
@@ -402,11 +406,11 @@
   </url>
   <url>
     <loc>https://www.yilufa.blog/tags/node-regions/</loc>
-    <lastmod>2026-12-12T01:09:22Z</lastmod>
+    <lastmod>2026-12-14T01:03:45Z</lastmod>
   </url>
   <url>
     <loc>https://www.yilufa.blog/tags/node-regions/page/2/</loc>
-    <lastmod>2026-12-12T01:09:22Z</lastmod>
+    <lastmod>2026-12-14T01:03:45Z</lastmod>
   </url>
   <url>
     <loc>https://www.yilufa.blog/tags/node-speed/</loc>
@@ -418,11 +422,11 @@
   </url>
   <url>
     <loc>https://www.yilufa.blog/tags/packet-loss/</loc>
-    <lastmod>2026-12-13T01:03:21Z</lastmod>
+    <lastmod>2026-12-14T01:03:45Z</lastmod>
   </url>
   <url>
     <loc>https://www.yilufa.blog/tags/packet-loss/page/2/</loc>
-    <lastmod>2026-12-13T01:03:21Z</lastmod>
+    <lastmod>2026-12-14T01:03:45Z</lastmod>
   </url>
   <url>
     <loc>https://www.yilufa.blog/tags/plan-pricing/</loc>
@@ -438,19 +442,19 @@
   </url>
   <url>
     <loc>https://www.yilufa.blog/tags/proxy-network/</loc>
-    <lastmod>2026-12-13T01:03:21Z</lastmod>
+    <lastmod>2026-12-14T01:03:45Z</lastmod>
   </url>
   <url>
     <loc>https://www.yilufa.blog/tags/proxy-network/page/2/</loc>
-    <lastmod>2026-12-13T01:03:21Z</lastmod>
+    <lastmod>2026-12-14T01:03:45Z</lastmod>
   </url>
   <url>
     <loc>https://www.yilufa.blog/tags/proxy-network/page/3/</loc>
-    <lastmod>2026-12-13T01:03:21Z</lastmod>
+    <lastmod>2026-12-14T01:03:45Z</lastmod>
   </url>
   <url>
     <loc>https://www.yilufa.blog/tags/proxy-network/page/4/</loc>
-    <lastmod>2026-12-13T01:03:21Z</lastmod>
+    <lastmod>2026-12-14T01:03:45Z</lastmod>
   </url>
   <url>
     <loc>https://www.yilufa.blog/tags/streaming-access/</loc>
